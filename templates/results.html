@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download {{ video.title }} in MP4 or M4A. Choose quality and get your file instantly.">
+    <meta name="keywords" content="download {{ video.title }}, YouTube video download, MP4, M4A">
+    <title>Download {{ video.title }} - YouTube Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "{{ video.title }}",
+        "description": "Download {{ video.title }} in high quality.",
+        "thumbnailUrl": "{{ video.thumbnail }}",
+        "uploadDate": "2023-01-01",  <!-- Placeholder; update dynamically if possible -->
+        "duration": "PT{{ video.duration }}S"
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Free Online YouTube Video Downloader</h1>
+        <p>Download YouTube videos for offline viewing (Creative Commons content only). Fast, secure, and easy.</p>
+    </header>
+    
+    <main>
+        <section id="video-info">
+            <img src="{{ video.thumbnail }}" alt="Thumbnail for {{ video.title }}" class="video-thumbnail">
+            <h2>{{ video.title }}</h2>
+            <p>Duration: {{ video.duration }} seconds | Channel: {{ video.channel }}</p>
+        </section>
+        
+        <section id="downloads">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Quality</th>
+                        <th>Size</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stream in video.streams %}
+                    <tr>
+                        <td>
+                            {% if stream.type == 'video' %}
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg> Video
+                            {% else %}
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> Audio
+                            {% endif %}
+                        </td>
+                        <td>{{ stream.quality }}</td>
+                        <td>{{ stream.filesize }}</td>
+                        <td><a href="{{ url_for('download', format_id=stream.format_id, url=video.url) }}" class="download-btn">Download</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p class="info">Recommended: 1080p for universal use, 2K for premium mobile, 4K for high-end PC/TV.</p>
+        </section>
+    </main>
+    
+    <footer>
+        <a href="#">Terms of Service</a> | <a href="#">Privacy Policy</a> | <a href="#">Contact</a>
+        <p>&copy; 2023 Free YouTube Downloader. All rights reserved.</p>
+    </footer>
+</body>
+</html>

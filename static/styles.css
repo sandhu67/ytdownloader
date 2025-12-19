@@ -1,0 +1,223 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8; /* Light gray background */
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #d32f2f; /* Red header */
+    color: white;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Downloader Section */
+#downloader {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+#url {
+    width: 70%;
+    padding: 15px;
+    font-size: 1.2em;
+    border: 2px solid #d32f2f;
+    border-radius: 25px;
+    margin-right: 10px;
+    outline: none;
+}
+
+#download-btn {
+    padding: 15px 30px;
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#download-btn:hover {
+    background-color: #b71c1c; /* Darker red on hover */
+}
+
+#status {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+/* Platforms Section */
+#platforms {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.icon {
+    width: 50px;
+    height: 50px;
+    fill: #d32f2f;
+}
+
+/* Other Sections */
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #d32f2f;
+    border-bottom: 2px solid #d32f2f;
+    padding-bottom: 10px;
+}
+
+ol, ul {
+    padding-left: 20px;
+}
+
+details {
+    margin-bottom: 10px;
+}
+
+/* Table for Downloads */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f2f2f2;
+    color: #d32f2f;
+}
+
+.download-btn {
+    background-color: #d32f2f;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.download-btn:hover {
+    background-color: #b71c1c;
+}
+
+.info {
+    margin-top: 20px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #d32f2f;
+    color: white;
+    margin-top: 40px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #url {
+        width: 90%;
+        margin-bottom: 10px;
+    }
+
+    #download-btn {
+        width: 90%;
+    }
+
+    .icons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    table {
+        font-size: 0.9em;
+    }
+} /* Video Info Section */
+#video-info {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.video-thumbnail {
+    max-width: 100%;
+    height: auto;
+    max-height: 200px; /* Smaller size for mobile */
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+#video-info h2 {
+    font-size: 1.5em;
+    color: #d32f2f;
+    margin: 10px 0;
+}
+
+#video-info p {
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Responsive Adjustments for Mobile */
+@media (max-width: 768px) {
+    .video-thumbnail {
+        max-height: 150px; /* Even smaller on very small screens */
+    }
+    
+    #video-info h2 {
+        font-size: 1.2em;
+    }
+    
+    #video-info p {
+        font-size: 0.8em;
+    }
+}
